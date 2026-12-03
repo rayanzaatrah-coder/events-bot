@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet Events Bot — a Discord bot for challenges, prize wheels, credits, shop rewards and community events.">
+  <meta name="theme-color" content="#090d1b">
+  <title>Events Bot — Make Every Event Special</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #090d1b;
+      color: #f8fafc;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(9, 13, 27, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #8b5cf6, #5865f2);
+      font-size: 21px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      color: #aab3c8;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 21px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #7655ed, #5865f2);
+      color: white;
+      font-weight: 700;
+      transition: 0.2s;
+      border: 0;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(88,101,242,0.28);
+    }
+
+    .hero {
+      position: relative;
+      padding: 115px 0 105px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      background: #6546e8;
+      opacity: 0.16;
+      filter: blur(130px);
+      border-radius: 50%;
+      top: -250px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .status {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 15px;
+      border: 1px solid rgba(34,197,94,0.25);
+      background: rgba(34,197,94,0.08);
+      border-radius: 30px;
+      color: #86efac;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+    }
+
+    h1 {
+      position: relative;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -2.5px;
+      max-width: 850px;
+      margin: 0 auto 23px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto 32px;
+      color: #aab3c8;
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .button-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .eyebrow {
+      color: #a78bfa;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: #9ca8bd;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 27px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #151c31, #101628);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(167,139,250,0.4);
+    }
+
+    .feature-icon {
+      width: 49px;
+      height: 49px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(139,92,246,0.15);
+      font-size: 24px;
+      margin-bottom: 19px;
+    }
+
+    .feature-card h3 {
+      font-size: 19px;
+      margin-bottom: 9px;
+    }
+
+    .feature-card p {
+      color: #9ca8bd;
+      font-size: 14px;
+    }
+
+    .how {
+      background: #0e1425;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      text-align: center;
+      padding: 25px;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 17px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7655ed, #5865f2);
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .step p {
+      color: #9ca8bd;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .cta {
+      padding: 75px 25px;
+      text-align: center;
+      border-radius: 25px;
+      background:
+        radial-gradient(circle at top, rgba(139,92,246,0.22), transparent 60%),
+        #151c31;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .cta p {
+      color: #aab3c8;
+      max-width: 570px;
+      margin: 0 auto 25px;
+    }
+
+    .coming-soon {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 11px;
+      background: rgba(255,255,255,0.07);
+      color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.12);
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 30px 0;
+      color: #78849b;
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 750px) {
+      .nav-links {
+        display: none;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 85px 0;
+      }
+
+      h1 {
+        letter-spacing: -1.5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#">
+          <span class="logo">⚡</span>
+          EVENTS BOT
+        </a>
+
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#how">How It Works</a>
+          <a href="#invite">Invite</a>
+        </div>
+
+        <a class="button" href="#invite">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="status">
+          <span class="status-dot"></span>
+          Built for Discord Communities
+        </div>
+
+        <h1>
+          Make Every Event
+          <span class="gradient-text">Special.</span>
+        </h1>
+
+        <p>
+          Bring your Discord server to life with challenges,
+          exciting prizes, a Credits system and a community shop.
+          Everything your events need in one bot.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#features">Explore Features →</a>
+          <a class="button button-secondary" href="#how">How It Works</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Powerful Features</div>
+          <h2>Everything Your Events Need</h2>
+          <p>
+            Give your members more ways to participate,
+            earn rewards and enjoy your community.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Challenges</h3>
+            <p>
+              Add challenges for members to complete
+              and submit proof for staff review.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🎡</div>
+            <h3>Prize Wheel</h3>
+            <p>
+              Let members spin for a chance to win
+              available prizes.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🪙</div>
+            <h3>Credits System</h3>
+            <p>
+              Members earn Credits through server activity
+              and can use them in the community shop.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🛒</div>
+            <h3>Community Shop</h3>
+            <p>
+              Create items with prices, images and stock.
+              Members can purchase items using Credits.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📢</div>
+            <h3>Event Announcements</h3>
+            <p>
+              Create event announcements and keep
+              your community informed.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Member Activity</h3>
+            <p>
+              Track member activity statistics,
+              including messages and time online.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Simple Experience</div>
+          <h2>How It Works</h2>
+          <p>
+            Easy to understand for members
+            and simple to manage for staff.
+          </p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Join the Event</h3>
+            <p>
+              Members participate in challenges
+              and activities in your server.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Earn Credits & Prizes</h3>
+            <p>
+              Members collect Credits and get
+              opportunities to win prizes.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Enjoy the Rewards</h3>
+            <p>
+              Use Credits in the shop and
+              enjoy the community experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="invite">
+      <div class="container">
+        <div class="cta">
+          <div class="eyebrow">Events Bot</div>
+          <h2>Ready to Make Your Events Better?</h2>
+          <p>
+            Bring challenges, rewards and more excitement
+            to your Discord community with Events Bot.
+          </p>
+          <span class="coming-soon">Discord Invite — Coming Soon</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div>⚡ <strong>Events Bot</strong></div>
+      <div>Made for Discord communities.</div>
+      <div>© 2026 Events Bot</div>
+    </div>
+  </footer>
+
+</body>
+</html>
